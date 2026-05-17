@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>VIRUS GAME — точная копия UI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #000000;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 8px;
+        }
+
+        /* Основное окно — как Telegram WebApp */
+        .virus-app {
+            max-width: 420px;
+            width: 100%;
+            background: #0e121c;
+            border-radius: 42px;
+            overflow: hidden;
+            box-shadow: 0 0 0 1px rgba(46, 204, 113, 0.2), 0 20px 40px rgba(0,0,0,0.6);
+            position: relative;
+        }
+
+        /* ШАПКА */
+        .header {
+            padding: 20px 18px 12px;
+            background: #0b0f18;
+        }
+        .row-space {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .title-block {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .title-main {
+            font-weight: 800;
+            font-size: 22px;
+            color: white;
+            letter-spacing: -0.3px;
+        }
+        .mini-badge {
+            background: #1e2538;
+            font-size: 10px;
+            padding: 4px 10px;
+            border-radius: 30px;
+            color: #9aa9c4;
+        }
+        .stars-header {
+            background: #1a212f;
+            padding: 6px 14px;
+            border-radius: 40px;
+            color: #ffdf7e;
+            font-weight: 800;
+            font-size: 16px;
+        }
+        .referral-card {
+            background: #121724;
+            border-radius: 30px;
+            padding: 10px 16px;
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .ref-text {
+            color: #8f9bb3;
+            font-weight: 500;
+            font-size: 13px;
+        }
+        .ref-stars {
+            color: #ffcd7e;
+            font-weight: 800;
+            font-size: 19px;
+        }
+        .invite-action {
+            background: #2a3a2a;
+            padding: 6px 16px;
+            border-radius: 40px;
+            color: #b5ffd1;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* контент с вкладками */
+        .content-pane {
+            padding: 16px 14px;
+            min-height: 520px;
+        }
+        .tab {
+            display: block;
+        }
+        .hidden {
+            display: none;
+        }
+
+        /* универсальные карточки */
+        .glass-card {
+            background: #0f1320;
+            border-radius: 28px;
+            padding: 18px;
+            margin-bottom: 20px;
+            border: 1px solid #222a3a;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .multiplier-group {
+            display: flex;
+            gap: 14px;
+            margin: 16px 0 12px;
+        }
+        .mult-btn {
+            background: #181f2c;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 800;
+            color: #ffcf7a;
+            font-size: 15px;
+        }
+        .btn-green {
+            background: linear-gradient(145deg, #267c49, #0f4628);
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: white;
+            font-size: 15px;
+            margin-top: 8px;
+        }
+        .stats-mini {
+            color: #b7c0d6;
+            font-size: 13px;
+            margin: 10px 0;
+        }
+
+        /* краш граф */
+        .crash-canvas {
+            background: #05080f;
+            border-radius: 28px;
+            height: 110px;
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+            padding: 8px;
+            margin: 12px 0;
+        }
+        .crash-bar {
+            background: #2ecc71;
+            width: 100%;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        /* Нижняя навигация */
+        .bottom-menu {
+            display: flex;
+            justify-content: space-around;
+            background: #0a0e18;
+            padding: 6px 8px 14px;
+            border-top: 1px solid #1d2538;
+        }
+        .menu-icon {
+            text-align: center;
+            color: #6c748b;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 8px 0;
+            cursor: pointer;
+            border-radius: 40px;
+            transition: 0.1s;
+        }
+        .menu-icon.active {
+            background: #1e2a28;
+            color: #2ecc71;
+            padding: 8px 20px;
+        }
+        hr {
+            border-color: #212838;
+            margin: 12px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="virus-app">
+    <div class="header">
+        <div class="row-space">
+            <div class="title-block">
+                <span class="title-main">VIRUS GAME BOT</span>
+                <span class="mini-badge">мини-приложение</span>
+            </div>
+            <div class="stars-header" id="starsBalance">⭐ 2</div>
+        </div>
+        <div class="referral-card">
+            <span class="ref-text">REFERRAL</span>
+            <span class="ref-stars" id="referralCount">6 ★</span>
+            <span class="invite-action" id="inviteReferral">➕ ПРИГЛАСИТЬ</span>
+        </div>
+    </div>
+
+    <div class="content-pane" id="mainWindow">
+        <!-- ГЛАВНАЯ (рулетка + краш) -->
+        <div id="homeTab" class="tab">
+            <div class="glass-card">
+                <div class="flex-between">
+                    <span>🎒 ИНВЕНТАРЬ</span>
+                    <span>🎰 РУЛЕТКА</span>
+                </div>
+                <div class="multiplier-group">
+                    <div class="mult-btn" data-mult="1">1X ШАНС</div>
+                    <div class="mult-btn" data-mult="10">10X</div>
+                    <div class="mult-btn" data-mult="100">100X</div>
+                </div>
+                <button class="btn-green" id="rouletteSpinBtn">РАСКРУТИТЬ БЕСПЛАТНО</button>
+                <div id="rouletteMsg" style="text-align:center; margin-top:12px; font-size:13px; color:#cbd5f0;"></div>
+            </div>
+
+            <div class="glass-card">
+                <div class="flex-between"><span>💥 CRASH</span><span>🚀 РАКЕТА ВЗЛЕТАЕТ — ЗАБИРАЙ ВЫИГРЫШ</span></div>
+                <div class="crash-canvas" id="crashChart"></div>
+                <button class="btn-green" id="crashBetBtn">СДЕЛАТЬ СТАВКУ (ДЕМО)</button>
+                <div id="crashStatus" class="stats-mini" style="text-align:center;"></div>
+            </div>
+        </div>
+
+        <!-- АРЕНА / ЗАДАНИЯ (pvp) -->
+        <div id="arenaTab" class="tab hidden">
+            <div class="glass-card">
+                <div class="flex-between"><span>⚔️ АРЕНА 6 ★</span><span>LIVE 🔴</span></div>
+                <div class="flex-between stats-mini"><span>50 ★</span><span>200 ★ С другом</span></div>
+                <div class="flex-between"><span>Топ игра</span><span>Последняя игра +908</span></div>
+                <div class="stats-mini">Всего 0 ★ | Ожидание...</div>
+                <div class="stats-mini" style="text-align:center;">ОЖИДАНИЕ СТАВОК...</div>
+                <button class="btn-green" id="arenaMakeBet">Сделать ставку</button>
+                <div class="stats-mini" style="text-align:center; margin-top:10px;">Игроки · 0 | Игра #0</div>
+            </div>
+        </div>
+
+        <!-- РУЛЕТКА (ЗАДАНИЯ + КЕЙСЫ) полностью как на скрине -->
+        <div id="tasksTab" class="tab hidden">
+            <div class="glass-card">
+                <div class="flex-between"><span>📦 Ежедневный кейс</span><button class="btn-green" style="width:auto; padding:6px 18px;" id="openDailyCase">Открыть</button></div>
+                <div class="flex-between stats-mini"><span>⭐ Бомж кейс 50</span><span>⭐ Все подарки 550</span></div>
+                <hr>
+                <div><span class="ref-text">🎁 Портфель с подарками:</span> ⭐450  ⭐300</div>
+                <div><span class="ref-text">🐟 Лабубу кейс</span> ⭐300</div>
+                <hr>
+                <div class="ref-text">24 подарков</div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;" id="fishList">
+                    🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟
+                </div>
+            </div>
+        </div>
+
+        <!-- МАГАЗИН (Plush Pepe и тд) -->
+        <div id="shopTab" class="tab hidden">
+            <div class="glass-card">
+                <div class="flex-between"><span>🧸 Plush Pepe</span><span>⭐ 1,81M</span></div>
+                <div class="flex-between"><span>💖 Heart Locket</span><span>⭐ 280,93k</span></div>
+                <div class="flex-between"><span>📱 Random anonymous tg number</span><span>⭐ 274,15k</span></div>
+                <div class="flex-between"><span>🌌 Astral Sharing</span><span>⭐ 216k</span></div>
+                <hr>
+                <div class="flex-between"><span>✨ Другие предметы</span><span>⭐ от 50k</span></div>
+                <button class="btn-green" id="fakeBuyBtn">Купить (демонстрация)</button>
+            </div>
+        </div>
+
+        <!-- ИСТОРИЯ -->
+        <div id="historyTab" class="tab hidden">
+            <div class="glass-card">
+                <div class="stats-mini">📜 ИСТОРИЯ СТАВОК</div>
+                <div class="flex-between"><span>Рулетка:</span><span>0 ★ (spin)</span></div>
+                <div class="flex-between"><span>Crash:</span><span>0 ★</span></div>
+                <div class="flex-between"><span>Арена PvP:</span><span>0 побед</span></div>
+                <div class="stats-mini" style="text-align:center;">⏳ Демо-записи</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-menu">
+        <div class="menu-icon active" data-tab="home">Главная</div>
+        <div class="menu-icon" data-tab="arena">Задания</div>
+        <div class="menu-icon" data-tab="tasks">Рулетка</div>
+        <div class="menu-icon" data-tab="shop">Магазин</div>
+        <div class="menu-icon" data-tab="history">История</div>
+    </div>
+</div>
+
+<script>
+    // --- Полная копия UI с имитацией логики ---
+    let userStars = 2;
+    let referralStars = 6;
+    let selectedMultiplier = 1;
+
+    const starsSpan = document.getElementById('starsBalance');
+    const referralSpan = document.getElementById('referralCount');
+    const rouletteMsgDiv = document.getElementById('rouletteMsg');
+    const crashStatusDiv = document.getElementById('crashStatus');
+
+    function updateUIStars() {
+        starsSpan.innerText = `⭐ ${userStars}`;
+        referralSpan.innerText = `${referralStars} ★`;
+    }
+
+    // Множители
+    document.querySelectorAll('.mult-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            selectedMultiplier = parseInt(btn.dataset.mult);
+            rouletteMsgDiv.innerHTML = `⚡ Выбран множитель x${selectedMultiplier}`;
+        });
+    });
+
+    // РУЛЕТКА
+    const rouletteSpin = document.getElementById('rouletteSpinBtn');
+    rouletteSpin.addEventListener('click', () => {
+        let win = Math.random() < 0.28;
+        if (win) {
+            let reward = selectedMultiplier * 2;
+            userStars += reward;
+            updateUIStars();
+            rouletteMsgDiv.innerHTML = `🎉 ВЫИГРЫШ! +${reward} ★ (x${selectedMultiplier})`;
+        } else {
+            rouletteMsgDiv.innerHTML = `😭 ПРОИГРЫШ... (x${selectedMultiplier})`;
+        }
+    });
+
+    // CRASH (графика + рандом)
+    const crashChart = document.getElementById('crashChart');
+    function drawCrash(multiplier) {
+        crashChart.innerHTML = '';
+        let bars = 12;
+        let maxH = 70;
+        for (let i = 0; i < bars; i++) {
+            let h = 12 + (i < Math.floor(multiplier * 4) ? 12 + i * 4 : 8);
+            let bar = document.createElement('div');
+            bar.className = 'crash-bar';
+            bar.style.height = Math.min(h, 70) + 'px';
+            crashChart.appendChild(bar);
+        }
+    }
+    drawCrash(1.8);
+
+    const crashBtn = document.getElementById('crashBetBtn');
+    crashBtn.addEventListener('click', () => {
+        let crashValue = (Math.random() * 5 + 1.1).toFixed(2);
+        let isLucky = Math.random() > 0.5;
+        if (isLucky) {
+            let profit = Math.floor(crashValue * 8);
+            userStars += profit;
+            updateUIStars();
+            crashStatusDiv.innerHTML = `✅ ВЗЛЕТ ДО x${crashValue} | ВЫИГРЫШ +${profit} ★`;
+        } else {
+            crashStatusDiv.innerHTML = `💥 КРАШ НА x${crashValue} | СТАВКА СГОРЕЛА`;
+        }
+        drawCrash(parseFloat(crashValue));
+    });
+
+    // АРЕНА СТАВКА
+    const arenaBet = document.getElementById('arenaMakeBet');
+    if (arenaBet) {
+        arenaBet.addEventListener('click', () => {
+            let betAmount = 50;
+            if (userStars >= betAmount) {
+                userStars -= betAmount;
+                let victory = Math.random() > 0.45;
+                if (victory) {
+                    let winSum = Math.floor(betAmount * 1.9);
+                    userStars += winSum;
+                    alert(`🏆 ПОБЕДА НА АРЕНЕ! +${winSum} ★`);
+                } else { alert(`💀 ПОРАЖЕНИЕ... -${betAmount} ★`); }
+                updateUIStars();
+            } else { alert(`Не хватает ★ (нужно ${betAmount})`); }
+        });
+    }
+
+    // Ежедневный кейс (задания)
+    const openCase = document.getElementById('openDailyCase');
+    if (openCase) {
+        openCase.addEventListener('click', () => {
+            let gift = Math.floor(Math.random() * 30) + 5;
+            userStars += gift;
+            updateUIStars();
+            alert(`📦 Ежедневный кейс: +${gift} ★`);
+        });
+    }
+
+    // Магазин (заглушка)
+    const buyFake = document.getElementById('fakeBuyBtn');
+    if (buyFake) {
+        buyFake.addEventListener('click', () => {
+            alert('⭐ Демо-магазин. Реальный бот использует депозиты подарков (@virusgift)');
+        });
+    }
+
+    // Рефералы
+    const inviteRef = document.getElementById('inviteReferral');
+    inviteRef.addEventListener('click', () => {
+        userStars += 2;
+        referralStars += 1;
+        updateUIStars();
+        alert('✅ +2 ★ за реферала (демо)');
+    });
+
+    // Переключение вкладок
+    const tabs = {
+        home: document.getElementById('homeTab'),
+        arena: document.getElementById('arenaTab'),
+        tasks: document.getElementById('tasksTab'),
+        shop: document.getElementById('shopTab'),
+        history: document.getElementById('historyTab')
+    };
+    const menuIcons = document.querySelectorAll('.menu-icon');
+    function switchTab(tabId) {
+        Object.values(tabs).forEach(t => t.classList.add('hidden'));
+        tabs[tabId].classList.remove('hidden');
+        menuIcons.forEach(icon => {
+            icon.classList.remove('active');
+            if (icon.dataset.tab === tabId) icon.classList.add('active');
+        });
+    }
+    menuIcons.forEach(icon => {
+        icon.addEventListener('click', () => switchTab(icon.dataset.tab));
+    });
+
+    updateUIStars();
+</script>
+</body>
+</html>
